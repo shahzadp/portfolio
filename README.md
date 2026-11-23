@@ -7,7 +7,7 @@ Live: **https://shahzadp.github.io/portfolio/**
 A Next.js site replicating the supplied *Portfolio — Home* design mockup, with SQLite as the
 content store.
 
-> **This folder is the repository.** `D:\GitHub Projects\Portfolio` is a clone of
+> **This folder is the repository.** `D:\GitHub-Projects\Portfolio` is a clone of
 > `https://github.com/shahzadp/portfolio` — there is no nested project and no second copy.
 
 ## Stack
