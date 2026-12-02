@@ -154,7 +154,8 @@ export const projects: Project[] = [
       "Food & Drinks menu with a free-delivery voucher, priced delivery-included",
       "PKR prices stored as integer paisa, with no floating point anywhere",
       "WhatsApp-only checkout, with the order prefilled from the catalog",
-      "Seven pages, 12 products and 3 collections in about 1 MB with no package manager",
+      "Eight pages, 12 products and 3 collections in about 1 MB with no package manager",
+      "On-device saved-for-later page; product pages show related products filled to four",
     ],
     impact:
       "A live storefront that runs entirely on GitHub Pages, with search that answers by meaning " +
@@ -185,9 +186,10 @@ export const projects: Project[] = [
       "Parity test checks 384-dimension vectors and ranking order against the site within 1e-3",
       "Food & Drinks menu, free-delivery voucher and delivery-included pricing, carried through catalog.json",
       "Tiered delivery pricing ported from the site: struck-through +50% below Rs 1,000",
-      "Manifest hardened in v1.2.3: no backups, no cleartext traffic, system CAs only",
-      "Signed release APK verified by a script that checks the certificate, R8 and model checksum",
-      "Launch video overlay runs under the first Flutter frame so the catalog is ready when it fades",
+      "Manifest hardened in v1.2.3: no backups, no cleartext traffic, system CAs only; currently v1.4.0",
+      "Signed release APK verified by a 37-check script: certificate, R8, model checksum, splash, more",
+      "Bottom navigation, saved-for-later, recently viewed and related products",
+      "Monogram system splash and disk-cached product images; launch-video overlay removed",
       "On-device index built from the same catalog.json the website serves",
     ],
     impact:
@@ -215,7 +217,7 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/shahzadp/DoL-by-Alex",
     highlights: [
       "Second full shell migration: Cordova to Capacitor to Flutter 3.47.7",
-      "Synced with upstream 0.5.13.6 and rebuilt the release APK",
+      "Synced with upstream 0.5.13.8 and rebuilt the release APK",
       "Public release with upstream attribution; CC BY-NC-SA 4.0, non-commercial",
       "Fixed export failing silently across four layers at once",
       "Re-encoded 18,593 PNGs to lossless WebP, cutting artwork 60.9% and the release APK 7.5 MB",
@@ -224,22 +226,21 @@ export const projects: Project[] = [
       "Reuses the previous signing key, so it installs as an in-place update over the old build",
     ],
     impact:
-      "Release APK down to 34.2 MB, and arm64-only cuts that roughly in half again. Builds, " +
-      "signs, passes its own test suite and runs on a device.",
+      "Arm64-only release APK at 37.8 MB. Builds, signs, passes its own test suite and runs on a device.",
   },
   {
     id: "p5",
     title: "4 Games by Alex",
     repo: "4GamesbyAlex",
     blurb:
-      "Four playable games in one offline, ad-free Android app, including chess driven by the real Stockfish 19 engine and a native Horizon client.",
+      "Four playable games in one ad-free Android app, including chess driven by the real Stockfish 19 engine and a native Starling client.",
     description:
-      "A Jetpack Compose app bundling four games together: chess against Stockfish 19 compiled to WebAssembly, running off the main thread in a worker, with hot seat, an opening explorer and a legal-move quiz mode; Flappy Bird; a Virtual Pet 3D rendered with three.js, with optional chat via a user-supplied API key stored on device; and Horizon, a native Android build of the open-source Minecraft Java client, staged into the APK at packaging time.",
+      "A Jetpack Compose app bundling four games together: chess against Stockfish 19 compiled to WebAssembly, running off the main thread in a worker, with hot seat, an opening explorer, a legal-move quiz mode and optional Lichess online play; Flappy Bird with bundled cosmetic themes; a Virtual Pet 3D rendered with three.js, with optional chat via a user-supplied API key stored on device; and Starling, a native Android build of the open-source Minecraft: Java Edition client, forked in and run in its own process, downloading its ~2 GB of game files from Mojang on first run under Mojang's terms.",
     problem:
       "Embedding a real chess engine means WebAssembly has to load fast, think without freezing " +
       "the UI, and hand moves back to the Compose layer cleanly. Worker lifecycle and illegal " +
       "move generation were the two things that broke.",
-    stack: ["Kotlin", "Jetpack Compose", "Stockfish", "WebAssembly"],
+    stack: ["Kotlin", "Jetpack Compose", "Stockfish", "Starling"],
     image: null,
     featured: true,
     status: "live",
@@ -248,41 +249,48 @@ export const projects: Project[] = [
       "Stockfish 19 lite packaged as a 1.7 MB WASM module inside the APK",
       "Worker based engine so the interface never blocks while the bot calculates",
       "Opening explorer, legal-move quiz mode and two-player hot seat",
-      "Horizon, the open-source Minecraft Java client, staged natively at packaging time; no Mojang assets ship in the repo or APK",
+      "Optional Lichess online mode in chess 2-player: sign in, ratings sync, Rapid vs random opponents, real clocks; token stored encrypted on device",
+      "Flappy Bird Customize bundles whole looks: classic day plus nine seasonal and themed sets",
+      "Starling, the open-source Minecraft Java client, staged natively at packaging time from a hash-verified upstream release; no Mojang assets ship in the repo or APK; not affiliated with Mojang or Microsoft",
       "Virtual Pet 3D renders with three.js; chat is optional and uses a key you supply, stored on device",
       "Cburnett chess pieces (CC BY-SA 3.0) redrawn as bold outline figures",
-      "Signed APKs published on GitHub Releases; offline, ad-free, no account required",
+      "Self-updating signed APKs on GitHub Releases with SHA-256 verification; ad-free; v1.40",
     ],
     impact:
-      "Four games in one offline, ad-free APK, with a genuine chess engine and a native Minecraft client rather than scripted demos.",
+      "Four games in one ad-free APK, with a genuine chess engine, optional online chess and a native Minecraft client rather than scripted demos.",
   },
   {
     id: "p6",
-    title: "Photo Editor by Alex",
-    repo: "PhotoEditorbyAlex",
+    title: "Edit by Alex",
+    repo: "Edit-by-Alex",
     blurb:
-      "A native Android photo editor built with Compose: layers, filters, text, drawing and cutouts.",
+      "An offline Android editor and gallery built with Compose: layers, grading, video editing, templates and cutouts.",
     description:
-      "A layered image editor written from scratch in Kotlin and Jetpack Compose. A non " +
+      "A layered image and video editor written from scratch in Kotlin and Jetpack Compose. A non " +
       "destructive layer stack feeds an adjustment pipeline, plus background removal, filters, " +
-      "colour grading, text and freehand draw layers, each with its own gesture handling.",
+      "colour grading, text and freehand draw layers, each with its own gesture handling; a vendored " +
+      "CapCraft engine adds a full-screen video editor with frame-accurate scrubbing and export, " +
+      "a template catalog with engine-rendered 9:16 previews, and a folder-first storage gallery.",
     problem:
       "Every editing action needs to be undoable without destroying pixels. Keeping a layer " +
       "stack non destructive means the renderer has to replay every adjustment each frame, " +
       "which is where naive editors get slow.",
-    stack: ["Kotlin", "Jetpack Compose", "ExifInterface", "Kotlin Coroutines"],
+    stack: ["Kotlin", "Jetpack Compose", "MediaPipe", "CapCraft", "ExifInterface"],
     image: null,
     featured: true,
     status: "live",
-    repoUrl: "https://github.com/shahzadp/PhotoEditorbyAlex",
+    repoUrl: "https://github.com/shahzadp/Edit-by-Alex",
     highlights: [
-      "42 Kotlin files split cleanly into a core engine and a Compose UI layer",
+      "Renamed from Photo Editor by Alex; repo Edit-by-Alex, app 'Edit by Alex', v1.3",
       "Separate gesture stage per layer type for transform, draw, text and tap select",
-      "Project autosave and a native SAF export sheet",
       "Background removal with on-device MediaPipe segmentation; nothing leaves the phone",
-      "v1.0: first public release, signed APK on GitHub Releases",
+      "Vendored CapCraft video editor: full-screen, frame-accurate scrubbing, export in a foreground service",
+      "Template catalog with engine-rendered 9:16 previews and a TikTok-style template feed",
+      "Storage gallery: folder-first, sortable, in-place playback, move/copy/delete to system Trash",
+      "EXIF-aware export: orientation normalised, no GPS re-embedded; project autosave and native SAF export",
+      "Signed APK on GitHub Releases; 100% offline, no network calls, no ads",
     ],
-    impact: "A complete non destructive editing pipeline in a single native app.",
+    impact: "A complete non destructive photo-and-video editing pipeline in a single native app.",
   },
   {
     id: "p7",
@@ -344,9 +352,9 @@ export const projects: Project[] = [
       "No local library, no backup, no other trackers — MyAnimeList is the app",
       "Movies tab with in-app browser, 87k-host ad blocker and fullscreen custom-view playback",
       "Saved links manager: named links, folders with unique colours, long-press drag and drop",
-      "Plain-text backup/restore for saved links (line-scanned, no PDF internals)",
+      "Plain-text backup for saved links (.txt); restore reads .txt and inflates PDF backups",
       "Crash logs written to alexyomi_crash_logs.txt with verbose MAL sync events included",
-      "Single arm64 APK per release, stable RSA signing key, 19 releases shipped",
+      "Single arm64 APK per release, stable RSA signing key, 23 releases shipped (v0.19.3)",
     ],
     impact:
       "A MAL-first anime app that replaces a full local library with stable two-way sync, with every release signed by the same key.",
@@ -378,7 +386,8 @@ export const projects: Project[] = [
       "Icon refresh from a tiny release asset, falling back to extracting the APK's own launcher icon",
       "Update flow that refuses a signature mismatch instead of breaking the install",
       "Self-updates itself, and Alexyomi ships inside its catalogue from v0.2.9",
-      "Eight entries in the catalogue; 11 releases shipped, stable RSA-4096 key throughout",
+      "Resilient Android 15 foreground downloads: keep-awake, checkpointed resume over HTTP Range, fallback in-process",
+      "Eight entries in the catalogue; 14 releases shipped, stable RSA-4096 key throughout; v0.3.0",
     ],
     impact:
       "The whole GitHub-to-phone pipeline in one app: detection, download, verify, install, update — for every app in the catalogue and the manager itself.",
