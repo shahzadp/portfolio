@@ -30,7 +30,7 @@ const plexMono = IBM_Plex_Mono({
 
 /* Palette kept in step with app/globals.css. The manifest carries the same
    pair; tests/ pwa.spec.ts asserts the three stay identical. */
-const CREAM = "#EFE6D2";
+const CREAM = "#EEF1F5";
 
 export const metadata: Metadata = {
   title: `${site.name} · ${site.role}`,

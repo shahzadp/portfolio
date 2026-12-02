@@ -21,11 +21,15 @@
 }
 
 .heading {
+  position: relative;
   margin: 0 0 16px;
   font-family: var(--font-display);
   font-size: 40px;
   font-weight: 600;
 }
+
+/* Gold accent rule under section headings. */
+.heading::after { content: ""; position: absolute; left: 0; bottom: -12px; width: 48px; height: 3px; border-radius: 2px; background: var(--accent-hover); }
 
 .para {
   margin: 0 0 14px;

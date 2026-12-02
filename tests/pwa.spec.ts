@@ -13,7 +13,7 @@ import { join } from "node:path";
  */
 
 const ROOT = process.cwd();
-const CREAM = "rgb(239, 230, 210)";
+const CREAM = "rgb(238, 241, 245)";
 
 test.describe("manifest", () => {
   test("is linked and served as a real manifest", async ({ page }) => {

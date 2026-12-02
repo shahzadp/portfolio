@@ -103,7 +103,7 @@ try {
     };
   });
   check("offline: content", off.h1.includes("Sikander"));
-  check("offline: stylesheet applied", off.bg === "rgb(239, 230, 210)", off.bg);
+  check("offline: stylesheet applied", off.bg === "rgb(238, 241, 245)", off.bg);
   check("offline: webfont applied", off.font.toLowerCase().includes("cormorant"));
   await ctx.setOffline(false);
 } finally {

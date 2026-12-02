@@ -4,6 +4,8 @@
   background: var(--ink);
   color: var(--cream-text);
   padding: var(--section-y) 0;
+  /* chrome-gold keyline separating the dark footer from the page */
+  border-top: 2px solid var(--accent);
 }
 
 .inner {
@@ -46,11 +48,14 @@
 }
 
 .heading {
+  position: relative;
   margin: 0 0 8px;
   font-family: var(--font-display);
   font-size: 44px;
   font-weight: 600;
 }
+
+.heading::after { content: ""; position: absolute; left: 0; bottom: -12px; width: 48px; height: 3px; border-radius: 2px; background: var(--accent); }
 
 .blurb {
   margin: 0 0 10px;
@@ -90,6 +95,7 @@
   background: #25d366;
   color: #0b3d1f;
   border: 1.5px solid #25d366;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background var(--t-med) var(--ease), border-color var(--t-med) var(--ease),
     transform var(--t-med) var(--ease);

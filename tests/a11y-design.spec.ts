@@ -148,7 +148,7 @@ test.describe("design fidelity vs the mockup", () => {
 
   test("uses the mockup palette", async ({ page }) => {
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe("rgb(239, 230, 210)"); // #EFE6D2 cream
+    expect(bg).toBe("rgb(238, 241, 245)"); // #EEF1F5 cool ground
 
     const footerBg = await page.evaluate(() => getComputedStyle(document.querySelector("footer")!).backgroundColor);
     expect(footerBg).toBe("rgb(43, 38, 32)"); // #2B2620 ink
@@ -157,7 +157,7 @@ test.describe("design fidelity vs the mockup", () => {
       const h3 = document.querySelector("#projects h3")!;
       return getComputedStyle(h3.parentElement!).backgroundColor;
     });
-    expect(cardBg).toBe("rgb(248, 242, 227)"); // #F8F2E3 card
+    expect(cardBg).toBe("rgb(255, 255, 255)"); // #FFFFFF card
   });
 
   test("card and tag styling matches the mockup values", async ({ page }) => {

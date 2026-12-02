@@ -1,6 +1,7 @@
 /* Hero — mockup: padding 96px 40px 88px, flex gap 64px, align center.
    Left column flex 1 1 480px; portrait fixed 320x400. */
 .hero {
+  position: relative;
   max-width: var(--container);
   margin: 0 auto;
   display: flex;
@@ -10,6 +11,18 @@
   /* Mockup's hero runs taller than the other sections. Kept as literal
      values so the desktop match is not moved by the phone --section-y scale. */
   padding: 96px var(--gutter) 88px;
+}
+
+/* Soft chrome-gold halo, top-right. Decorative, behind content, no overflow. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 360px at 100% 0%, var(--gold-glow), transparent 70%),
+    radial-gradient(420px 320px at 0% 100%, rgba(201, 162, 39, 0.07), transparent 70%);
 }
 
 .copy {
@@ -41,11 +54,29 @@
 }
 
 .title {
+  position: relative;
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(40px, 6.2vw, 76px);
   line-height: 1.02;
   font-weight: 600;
+}
+
+/* Gold phrase accent + a gold hairline rule under the headline. */
+.titleAccent {
+  color: var(--accent-hover);
+  font-style: italic;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -16px;
+  width: 72px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--hairline-gold);
 }
 
 .bio {
@@ -74,20 +105,25 @@
   min-height: 44px;
   box-sizing: border-box;
   cursor: pointer;
+  border-radius: var(--radius-pill);
   transition: background var(--t-med) var(--ease), color var(--t-med) var(--ease),
-    border-color var(--t-med) var(--ease);
+    border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease),
+    box-shadow var(--t-med) var(--ease);
 }
 
+/* Chrome-gold metallic button. Dark ink label reads on the gold; the deep
+   gold edge keeps it defined against the cream. */
 .btnSolid {
-  background: var(--accent);
+  background: var(--gold-gradient);
   color: var(--on-accent);
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid var(--accent-hover);
 }
 
 .btnSolid:hover {
-  background: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--on-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(122, 92, 15, 0.28);
 }
 
 .btnDisabled {
@@ -95,8 +131,10 @@
 }
 
 .btnDisabled:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--gold-gradient);
+  border-color: var(--accent-hover);
+  transform: none;
+  box-shadow: none;
 }
 
 .btnOutline {
@@ -124,6 +162,7 @@
   object-position: center 10%;
   background: var(--portrait-bg);
   border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
   display: block;
 }
 
@@ -214,6 +253,7 @@
   .portraitImg {
     border: 0;
     border-bottom: 1px solid var(--rule);
+    border-radius: 0;
     height: 52vh;
     min-height: 260px;
     max-height: 430px;

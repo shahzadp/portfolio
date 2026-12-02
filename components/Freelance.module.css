@@ -1,5 +1,5 @@
 /* Freelance — a single bordered panel on the cream ground, using the
-   mockup's card treatment but with the rust accent lifted for the CTA. */
+   mockup's card treatment but with the chrome-gold accent lifted for the CTA. */
 .section {
   max-width: var(--container);
   margin: 0 auto;
@@ -10,11 +10,14 @@
   padding: clamp(1.75rem, 4vw, 3rem);
   background: var(--card);
   border: 1px solid var(--rule);
-  transition: border-color var(--t-med) var(--ease);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
 }
 
 .card:hover {
   border-color: var(--accent);
+  box-shadow: var(--shadow-md);
 }
 
 .head {
@@ -31,11 +34,14 @@
 }
 
 .heading {
+  position: relative;
   margin: 0;
   font-family: var(--font-display);
   font-size: 48px;
   font-weight: 600;
 }
+
+.heading::after { content: ""; position: absolute; left: 0; bottom: -12px; width: 48px; height: 3px; border-radius: 2px; background: var(--accent-hover); }
 
 .blurb {
   margin: 12px 0 0;
@@ -58,6 +64,7 @@
   font-size: 12px;
   color: var(--ink-faint);
   border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
   padding: 3px 9px;
   background: transparent;
 }
@@ -81,21 +88,23 @@
   letter-spacing: 0.04em;
   min-height: 44px;
   border: 1.5px solid;
+  border-radius: var(--radius-pill);
   transition: background var(--t-med) var(--ease), color var(--t-med) var(--ease),
-    border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+    border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease),
+    box-shadow var(--t-med) var(--ease);
 }
 
 .fiverr {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--gold-gradient);
+  border-color: var(--accent-hover);
   color: var(--on-accent);
 }
 
 .fiverr:hover {
-  background: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--on-accent);
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(122, 92, 15, 0.28);
 }
 
 .ghost {

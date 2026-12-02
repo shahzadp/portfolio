@@ -1,30 +1,52 @@
 /* ==========================================================================
    Portfolio — design system
-   Values replicated from the supplied design mockup (Portfolio - Home).
-   Palette: cream ground, tan rules, rust accent.
+   Structure follows the supplied design mockup (Portfolio - Home).
+   Palette reworked: cool complementary ground, chrome-gold accent.
    ========================================================================== */
 
 :root {
-  /* ---- Colour (from the mockup) ---- */
-  --cream: #efe6d2;
-  --card: #f8f2e3;
-  --page-light: #fbf7ec;
-  --about-bg: #e8ddc3;
-  --portrait-bg: #e2d5b8;
+  /* ---- Colour ----
+     Complementary cool ground: chrome gold sits ~hue 46deg; a light
+     blue-white (~hue 226deg) lets it read clearly and feels modern.
+     Cards are crisp white. (Replaces the original cream ground.) */
+  --cream: #eef1f5; /* page ground (name kept; value is cool complementary) */
+  --card: #ffffff;
+  --page-light: #f7fafc;
+  --about-bg: #e4eaf1;
+  --portrait-bg: #dde4ec;
 
   --ink: #2b2620; /* header/footer ground + body text */
   --ink-soft: #4a4033; /* muted body copy */
   --ink-faint: #5a4f3f; /* tags, meta */
 
-  --accent: #a9441f; /* rust — buttons, hover borders */
-  --accent-hover: #8f3516; /* rust-deep — hover fills */
+  --accent: #c9a227; /* chrome gold — buttons, hover borders */
+  --accent-bright: #e8c547; /* metallic highlight edge */
+  --accent-hover: #7a5c0f; /* deep chrome gold, readable accent text + hover fills */
+  /* Metallic chrome-gold fill for accent buttons and the icon. */
+  --gold-gradient: linear-gradient(180deg, var(--accent-bright), var(--accent));
 
   --rule: #cdbf9f; /* 1px borders + dividers */
   --rule-soft: #d9cdb2;
 
   --cream-text: #efe6d2; /* text on dark ground */
   --tan-text: #cdbf9f; /* links on dark ground */
-  --on-accent: #fbf7ec; /* button label */
+  --on-accent: #2b2620; /* dark ink button label on chrome gold */
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(27, 36, 48, 0.06), 0 1px 1px rgba(27, 36, 48, 0.04);
+  --shadow-md: 0 14px 30px rgba(27, 36, 48, 0.12), 0 2px 8px rgba(27, 36, 48, 0.06);
+
+  /* ---- Creative accents ---- */
+  --gold-glow: rgba(201, 162, 39, 0.16); /* soft chrome-gold halo */
+  --hairline-gold: linear-gradient(90deg, var(--accent), transparent);
+
+  /* ---- Shape ----
+     Break the squarey/boxy look: soft corner radius + pills. Surfaces keep
+     their borders/shadows for clarity; corners are rounded, not sharp. */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
 
   /* ---- Type ---- */
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;

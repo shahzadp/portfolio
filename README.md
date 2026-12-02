@@ -122,18 +122,18 @@ variable and `site.url` in `content/site.ts` are the two things to update.
 
 ## Design
 
-Replicated from the supplied mockup — cream ground, tan rules, rust accent, and the three fonts
+Structure follows the supplied mockup; palette reworked - cool complementary ground, chrome-gold accent, and the three fonts
 it specifies (Cormorant Garamond display, Source Sans 3 body, IBM Plex Mono labels), self-hosted
 through `next/font` so there is no runtime request to Google.
 
 | Token | Value |
 |---|---|
-| cream ground | `#EFE6D2` |
-| card | `#F8F2E3` |
-| about band | `#E8DDC3` |
+| ground | `#EEF1F5` |
+| card | `#FFFFFF` |
+| about band | `#E4EAF1` |
 | ink / footer | `#2B2620` |
 | muted text | `#4A4033` |
-| accent (rust) | `#A9441F` → `#8F3516` hover |
+| accent (chrome gold) | `#C9A227` → `#7A5C0F` hover, `#E8C547` metallic edge |
 | rules | `#CDBF9F` |
 
 Every text/background pair meets **WCAG AA (≥4.5:1)**; most reach AAA.

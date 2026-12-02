@@ -13,7 +13,7 @@ export default function Hero() {
         </div>
 
         <h1 className={styles.title} data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-          {site.name}, building cutting-edge software.
+          {site.name}, <span className={styles.titleAccent}>building cutting-edge software.</span>
         </h1>
 
         <p className={styles.bio} data-reveal style={{ "--i": 2 } as React.CSSProperties}>

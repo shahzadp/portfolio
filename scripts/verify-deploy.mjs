@@ -135,7 +135,7 @@ try {
     bg: getComputedStyle(document.body).backgroundColor,
   }));
   check("offline page has content", offline.h1.includes("Sikander"));
-  check("offline page keeps its stylesheet", offline.bg === "rgb(239, 230, 210)", offline.bg);
+  check("offline page keeps its stylesheet", offline.bg === "rgb(238, 241, 245)", offline.bg);
   await ctx.setOffline(false);
 } finally {
   await browser.close();

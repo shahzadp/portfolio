@@ -20,11 +20,14 @@
 }
 
 .heading {
+  position: relative;
   margin: 0;
   font-family: var(--font-display);
   font-size: 48px;
   font-weight: 600;
 }
+
+.heading::after { content: ""; position: absolute; left: 0; bottom: -12px; width: 48px; height: 3px; border-radius: 2px; background: var(--accent-hover); }
 
 .list {
   list-style: none;
