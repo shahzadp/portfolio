@@ -1,5 +1,6 @@
 /**
- * Generates the PWA icon set into public/icons/ from public/icons/icon.svg.
+ * Generates the PWA icon set into public/icons/ plus app/favicon.ico from
+ * public/icons/icon.svg.
  *
  *   npm run icons
  *
@@ -11,7 +12,7 @@
  * launcher crops them into an arbitrary shape, so the artwork has to be
  * shrunk into the safe zone or the outer blocks get sliced off.
  */
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
@@ -89,6 +90,53 @@ for (const [name, size, scale, why] of TARGETS) {
     `  ${name.padEnd(24)} ${String(size).padStart(3)}px  ${String(readFileSync(join(OUT, name)).length).padStart(6)} bytes  ${why}`,
   );
 }
+
+/**
+ * The favicon is the same mark, so it is built here too: a hand-made binary
+ * would silently drift from icon.svg. ICO with PNG payloads (Vista+), which is
+ * what the previous favicon.ico already contained.
+ */
+const FAVICON_SIZES = [16, 32, 48];
+const faviconPngs = [];
+for (const size of FAVICON_SIZES) {
+  const page = await browser.newPage({
+    viewport: { width: size, height: size },
+    deviceScaleFactor: 1,
+  });
+  await page.goto(`file:///${encodeURI(ROOT.replace(/\\/g, "/"))}/`, { waitUntil: "domcontentloaded" });
+  await page.setContent(markup(size, 1), { waitUntil: "load" });
+  await page.evaluate(() => {
+    const img = document.querySelector("img");
+    return img.complete ? undefined : img.decode();
+  });
+  faviconPngs.push({ size, data: await page.screenshot() });
+  await page.close();
+}
+
+const icoHeader = Buffer.alloc(6);
+icoHeader.writeUInt16LE(0, 0); // reserved
+icoHeader.writeUInt16LE(1, 2); // type: icon
+icoHeader.writeUInt16LE(faviconPngs.length, 4);
+let icoOffset = 6 + 16 * faviconPngs.length;
+const icoEntries = faviconPngs.map(({ size, data }) => {
+  const entry = Buffer.alloc(16);
+  entry[0] = size >= 256 ? 0 : size; // width
+  entry[1] = size >= 256 ? 0 : size; // height
+  entry[2] = 0; // palette colours
+  entry[3] = 0; // reserved
+  entry.writeUInt16LE(1, 4); // colour planes
+  entry.writeUInt16LE(32, 6); // bits per pixel
+  entry.writeUInt32LE(data.length, 8);
+  entry.writeUInt32LE(icoOffset, 12);
+  icoOffset += data.length;
+  return entry;
+});
+writeFileSync(
+  join(ROOT, "app", "favicon.ico"),
+  Buffer.concat([icoHeader, ...icoEntries, ...faviconPngs.map((p) => p.data)]),
+);
+
 await browser.close();
 
 console.log(`\n  wrote ${TARGETS.length} PNGs from public/icons/icon.svg (${svg.length} bytes of SVG)`);
+console.log(`  wrote app/favicon.ico (${FAVICON_SIZES.join("/")}px)`);
