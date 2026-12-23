@@ -95,21 +95,30 @@ for (const [name, size, scale, why] of TARGETS) {
  * The favicon is the same mark, so it is built here too: a hand-made binary
  * would silently drift from icon.svg. ICO with PNG payloads (Vista+), which is
  * what the previous favicon.ico already contained.
+ *
+ * The frames come from a canvas export, not page.screenshot: Next decodes
+ * app/favicon.ico at build time and rejects ICO entries whose PNG payload is
+ * not RGBA ("The PNG is not in RGBA format!"). Chromium's screenshot encoder
+ * emits RGB for an opaque image, while canvas.toDataURL always writes RGBA.
  */
 const FAVICON_SIZES = [16, 32, 48];
+const svgDataUrl = "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
 const faviconPngs = [];
 for (const size of FAVICON_SIZES) {
-  const page = await browser.newPage({
-    viewport: { width: size, height: size },
-    deviceScaleFactor: 1,
-  });
-  await page.goto(`file:///${encodeURI(ROOT.replace(/\\/g, "/"))}/`, { waitUntil: "domcontentloaded" });
-  await page.setContent(markup(size, 1), { waitUntil: "load" });
-  await page.evaluate(() => {
-    const img = document.querySelector("img");
-    return img.complete ? undefined : img.decode();
-  });
-  faviconPngs.push({ size, data: await page.screenshot() });
+  const page = await browser.newPage({ viewport: { width: size, height: size } });
+  await page.setContent(`<canvas id="c" width="${size}" height="${size}"></canvas>`);
+  const dataUrl = await page.evaluate(
+    async ({ url, size }) => {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const canvas = document.getElementById("c");
+      canvas.getContext("2d").drawImage(img, 0, 0, size, size);
+      return canvas.toDataURL("image/png");
+    },
+    { url: svgDataUrl, size },
+  );
+  faviconPngs.push({ size, data: Buffer.from(dataUrl.split(",")[1], "base64") });
   await page.close();
 }
 
