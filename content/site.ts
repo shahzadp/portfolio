@@ -91,8 +91,8 @@ export const stackGroups = [
 export const projects: Project[] = [
   {
     id: "p1",
-    title: "Recorder by Alex",
-    repo: "Recorder-by-Alex",
+    title: "Record",
+    repo: "Record",
     blurb:
       "An Android recorder with a live HLS dashboard served by the phone itself, built without a backend.",
     description:
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     image: null,
     featured: true,
     status: "live",
-    repoUrl: "https://github.com/shahzadp/Recorder-by-Alex",
+    repoUrl: "https://github.com/shahzadp/Record",
     highlights: [
       "Hand-written HTTP server and HLS dashboard served by the phone, with no backend",
       "Live HLS buffer shortened to cut stream latency",

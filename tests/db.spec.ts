@@ -48,7 +48,7 @@ test.describe("SQLite is the source of truth", () => {
       "SELECT title, repo, repo_url FROM project WHERE visibility='public' ORDER BY sort",
     );
     expect(projects.map((p) => p.title)).toEqual([
-      "Recorder by Alex",
+      "Record",
       "Alex Store",
       "Alex Store for Android",
       "DoL by Alex",
