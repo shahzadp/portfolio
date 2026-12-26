@@ -78,7 +78,16 @@ test.describe("SQLite is the source of truth", () => {
        WHERE g.label = 'Frameworks' ORDER BY i.sort`,
     ).map((r) => r.item);
 
-    expect(rows).toEqual(["Next.js", "Flutter", "Kotlin", "Rust", "Capacitor", "Playwright"]);
+    expect(rows).toEqual([
+      "Next.js",
+      "Flutter",
+      "Kotlin",
+      "Jetpack Compose",
+      "Rust",
+      "Capacitor",
+      "Supabase",
+      "Playwright",
+    ]);
   });
 
   test("the generated module is derived from the database", () => {

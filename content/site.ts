@@ -79,8 +79,33 @@ export const about = {
 /* The mockup's About panel: three labelled columns ----------------------- */
 export const stackGroups = [
   { label: "Languages", items: ["English", "Urdu", "Punjabi"] },
-  { label: "Frameworks", items: ["Next.js", "Flutter", "Kotlin", "Rust", "Capacitor", "Playwright"] },
-  { label: "Tools", items: ["Git", "Node.js + pnpm", "Neovim", "PyTorch", "OpenCode"] },
+  {
+    label: "Frameworks",
+    items: [
+      "Next.js",
+      "Flutter",
+      "Kotlin",
+      "Jetpack Compose",
+      "Rust",
+      "Capacitor",
+      "Supabase",
+      "Playwright",
+    ],
+  },
+  {
+    label: "Tools",
+    items: [
+      "Git",
+      "Node.js + pnpm",
+      "Neovim",
+      "PyTorch",
+      "OpenCode",
+      "SQLite",
+      "WebAssembly",
+      "Cloudflare Workers",
+      "GoatCounter",
+    ],
+  },
 ];
 
 /* ==========================================================================
@@ -116,7 +141,8 @@ export const projects: Project[] = [
       "Camera frames copied plane by plane into a hardware H.264 encoder, strides included",
       "Fragmenter injects the missing tfdt and clears the tfhd base offset so MSE will play the stream",
       "Fixed a black preview that traced back to an empty video track and a rejected moof box",
-      "Foreground service keeps recording with the screen off; 31 unit tests cover the container chain",
+      "Foreground service keeps recording with the screen off; 33 unit tests in 7 suites cover the container chain",
+      "Renamed from Recorder by Alex to Record (v1.0.2), with a new adaptive launcher icon and keep.xml rules so R8 does not strip the bitmap fallbacks",
       "About 3 MB signed release APK with R8 and resource shrinking",
     ],
     impact:
@@ -128,72 +154,88 @@ export const projects: Project[] = [
     title: "Alex Store",
     repo: "store",
     blurb:
-      "A static storefront with no backend: SQLite compiled to WebAssembly in the browser, and semantic search on device.",
+      "A multi-vendor storefront with SQLite and on-device semantic search in the browser, backed by Supabase for publishing and analytics.",
     description:
-      "A zero-dependency storefront built with plain HTML, CSS and JavaScript. The product catalog " +
-      "is a real SQLite database loaded with sql.js, semantic search runs the ternlight encoder in " +
-      "WebAssembly, and product vectors ship precomputed inside the catalog, so visitors only embed " +
-      "their query. Orders go straight to WhatsApp, with the product, price and description already " +
-      "written into the message.",
+      "A zero-dependency static storefront with a live publishing backend. Pages are generated " +
+      "from src/ by a plain Node build script; the catalog is still a real SQLite database loaded " +
+      "with sql.js, with ternlight 384-dimension embeddings shipped inside it so search runs on " +
+      "device. Supabase Auth, Postgres, Storage and Deno Edge Functions publish catalogs atomically, " +
+      "onboard vendors through a single generated SQL script and auto-merge webhook updates with " +
+      "fresh embeddings. The admin is an installable dark-themed PWA, GoatCounter traffic is proxied " +
+      "through an Edge Function with the token kept server-side, and a Cloudflare Worker cron keeps " +
+      "both Supabase projects awake. Orders go to WhatsApp with the product, price and an optional " +
+      "precise location prefilled.",
     problem:
-      "A shop with no server still needs a catalog, a search index and an order path. The catalog " +
-      "had to stay editable and diffable, and the search model could not be a CDN dependency that " +
-      "silently leaves the storefront blank.",
-    stack: ["JavaScript", "SQLite", "sql.js", "WebAssembly"],
+      "A shop with no server still needs a catalog, a search index and an order path. Once several " +
+      "vendors publish into it, concurrent updates have to merge without losing embeddings, and " +
+      "the catalog has to stay editable and diffable without a CDN dependency that can silently " +
+      "leave the storefront blank.",
+    stack: [
+      "SQLite",
+      "WebAssembly",
+      "Supabase",
+      "JavaScript",
+      "sql.js",
+      "Deno",
+      "Cloudflare Workers",
+      "GoatCounter",
+    ],
     image: null,
     featured: true,
     status: "live",
     repoUrl: "https://github.com/shahzadp/store",
     liveUrl: "https://shahzadp.github.io/store/",
     highlights: [
-      "SQLite in the browser via vendored sql.js, with no backend and no CDN in the critical path",
-      "384-dimension semantic search with ternlight in WebAssembly; vectors ship precomputed",
-      "Generated static pages from a zero-dependency build script",
-      "Content-Security-Policy on every page; catalog and vectors stay self-hosted",
-      "Tiered delivery pricing: struck-through +50% below Rs 1,000, +10% above",
-      "Food & Drinks menu with a free-delivery voucher, priced delivery-included",
-      "PKR prices stored as integer paisa, with no floating point anywhere",
-      "WhatsApp-only checkout, with the order prefilled from the catalog",
-      "Eight pages, 12 products and 3 collections in about 1 MB with no package manager",
-      "On-device saved-for-later page; product pages show related products filled to four",
+      "SQLite in the browser via vendored sql.js; 384-dimension ternlight WASM semantic search with precomputed vectors, strict CSP and no CDN in the critical path",
+      "Supabase backend: Auth for the admin, Postgres catalog/history/vendor tables, Storage for images, REST for published catalogs and an atomic publish_catalog RPC",
+      "Multi-vendor pipeline: SHA-256-authenticated webhooks, one generated SQL onboarding script per vendor, per-vendor field mapping, auto-enrolment on first webhook and server-side ternlight WASM in a Deno Edge Function that embeds auto-merged products",
+      "18 products, 2 vendors and 3 curated collections with generated cover art across 9 generated pages (vendor, saved, journal and dark admin), cache v134",
+      "Vendor profile pages with gold/blue verified ticks, portfolio and social links, preserved insertion order and vendor-specific WhatsApp order routing",
+      "Dark storefront redesign with hero, vendor marquee, featured picks, 3-step order card, Home green WhatsApp actions and a dark A-forward admin PWA",
+      "Precise location offered for delivery and appended to prefilled WhatsApp orders; a cached fix rewrites the link synchronously so checkout never blocks on GPS",
+      "Admin traffic dashboard for Store and Portfolio: GoatCounter visits, top pages, countries, browsers and referrers via an Edge Function proxy with the API token in a server-side secret; a Cloudflare Worker cron keeps both Supabase projects awake",
     ],
     impact:
-      "A live storefront that runs entirely on GitHub Pages, with search that answers by meaning " +
-      "rather than keywords.",
+      "Two vendors publish into one live catalog on GitHub Pages, with on-device semantic search, " +
+      "location-aware WhatsApp orders and traffic analytics that keep API secrets off the client.",
   },
   {
     id: "p3",
     title: "Alex Store for Android",
     repo: "alex-store-app",
     blurb:
-      "The Android app for Alex Store, with the same semantic search running natively through Rust and dart:ffi.",
+      "The Android app for Alex Store: Supabase catalog, native Rust semantic search, in-app updates and location-aware WhatsApp checkout.",
     description:
-      "A Flutter app that reads the same catalog.json as the storefront and performs semantic search " +
-      "on device. Dart cannot host WebAssembly, so the ternlight engine is compiled to native Rust " +
-      "and called through a hand-written dart:ffi boundary. The result ranks with exactly the " +
-      "vectors the site publishes, offline, with no model download at query time.",
+      "A Flutter app that reads the catalog published to Supabase REST, keeps an offline disk cache " +
+      "and performs semantic search on device. Dart cannot host WebAssembly, so the ternlight engine " +
+      "is compiled to native Rust and called through a hand-written dart:ffi boundary, ranking with " +
+      "exactly the vectors the site publishes. The app carries the storefront's vendor pages, dark " +
+      "design and checkout flow, with native Android Kotlin services for GPS, promo notifications, " +
+      "first-launch permissions and in-app APK installation.",
     problem:
       "The web storefront searches with a WebAssembly encoder that Dart cannot run. A lexical " +
       "fallback would be cheaper, but it cannot answer a query like 'something to drink out of'. " +
-      "The same model had to run natively without changing the index.",
-    stack: ["Flutter", "Dart", "Rust", "FFI"],
+      "The same model had to run natively without changing the index, while a growing multi-vendor " +
+      "catalog and release cadence needed updates and permissions to work entirely on the phone.",
+    stack: ["Flutter", "Dart", "Rust", "FFI", "Supabase"],
     image: null,
     featured: true,
     status: "live",
     repoUrl: "https://github.com/shahzadp/alex-store-app",
     highlights: [
-      "ternlight compiled to native Rust and called through dart:ffi",
-      "Parity test checks 384-dimension vectors and ranking order against the site within 1e-3",
-      "Food & Drinks menu, free-delivery voucher and delivery-included pricing, carried through catalog.json",
-      "Tiered delivery pricing ported from the site: struck-through +50% below Rs 1,000",
-      "Manifest hardened in v1.2.3: no backups, no cleartext traffic, system CAs only; currently v1.4.0",
-      "Signed release APK verified by a 37-check script: certificate, R8, model checksum, splash, more",
-      "Bottom navigation, saved-for-later, recently viewed and related products",
-      "Monogram system splash and disk-cached product images; launch-video overlay removed",
-      "On-device index built from the same catalog.json the website serves",
+      "ternlight compiled to native Rust and called through dart:ffi; parity tests assert 384-dimension vectors, cosine >= 0.9999 and identical ranking against the site",
+      "Reads the published catalog from Supabase REST with an offline disk cache; vendor pages, gold/blue verified ticks, profile links and vendor-specific WhatsApp orders carried through catalog.json",
+      "Dark design overhaul matched to the storefront: black/graphite palette, Alex blue controls, Home green WhatsApp actions and an A-forward adaptive launcher icon with a monochrome themed layer",
+      "GitHub Releases update check with in-app banner, system notification and full in-app APK download/install via FileProvider with automatic cache cleanup (v1.12.9+41)",
+      "Dark first-launch permissions gate for precise location and install-unknown-apps, re-checked on resume",
+      "GPS-first location fix on Buy tap appended to the prefilled WhatsApp order message; denial or timeout leaves the message unchanged",
+      "Daily promo notification at 10:00 local time with a 6-hour floor, 6 rotating messages and boot/launch re-arming",
+      "Home catalog pagination: 12 products per page across automatic pages, with a windowed selector in the Shop header",
+      "119 tests and a 48-check signed release APK verifier covering certificate, R8, model checksum, manifest hardening and splash; bottom navigation, saved-for-later, recently viewed and related products",
     ],
     impact:
-      "Offline semantic search on a handset, using the same embeddings and ranking as the live store.",
+      "Offline semantic search on a handset using the same embeddings and ranking as the live " +
+      "multi-vendor store, updated entirely in app without a trip to GitHub.",
   },
   {
     id: "p4",
@@ -235,29 +277,39 @@ export const projects: Project[] = [
     blurb:
       "Four playable games in one ad-free Android app, including chess driven by the real Stockfish 19 engine and a native Starling client.",
     description:
-      "A Jetpack Compose app bundling four games together: chess against Stockfish 19 compiled to WebAssembly, running off the main thread in a worker, with hot seat, an opening explorer, a legal-move quiz mode and optional Lichess online play; Flappy Bird with bundled cosmetic themes; a Virtual Pet 3D rendered with three.js, with optional chat via a user-supplied API key stored on device; and Starling, a native Android build of the open-source Minecraft: Java Edition client, forked in and run in its own process, downloading its ~2 GB of game files from Mojang on first run under Mojang's terms.",
+      "A Jetpack Compose app bundling four games together: chess against Stockfish 19 compiled to " +
+      "WebAssembly, running off the main thread in a worker, with hot seat, an opening explorer, a " +
+      "legal-move quiz mode, optional Lichess online play and a chess coach that analyses imported " +
+      "Lichess or Chess.com games with a native Stockfish UCI process; Flappy Bird with bundled " +
+      "cosmetic themes; a Virtual Pet 3D rendered with three.js, with optional chat via a " +
+      "user-supplied API key stored on device; and Starling, a native Android build of the " +
+      "open-source Minecraft: Java Edition client, forked in and run in its own process, " +
+      "downloading its ~2 GB of game files from Mojang on first run under Mojang's terms.",
     problem:
       "Embedding a real chess engine means WebAssembly has to load fast, think without freezing " +
       "the UI, and hand moves back to the Compose layer cleanly. Worker lifecycle and illegal " +
-      "move generation were the two things that broke.",
-    stack: ["Kotlin", "Jetpack Compose", "Stockfish", "Starling"],
+      "move generation were the two things that broke. Adding a coach meant a second engine path: " +
+      "a native UCI process running in a foreground service over thousands of positions without " +
+      "stalling the game.",
+    stack: ["Kotlin", "Jetpack Compose", "Stockfish", "Starling", "three.js", "IndexedDB"],
     image: null,
     featured: true,
     status: "live",
     repoUrl: "https://github.com/shahzadp/4GamesbyAlex",
     highlights: [
-      "Stockfish 19 lite packaged as a 1.7 MB WASM module inside the APK",
-      "Worker based engine so the interface never blocks while the bot calculates",
-      "Opening explorer, legal-move quiz mode and two-player hot seat",
-      "Optional Lichess online mode in chess 2-player: sign in, ratings sync, Rapid vs random opponents, real clocks; token stored encrypted on device",
+      "Chess Coach (v1.41): imports Lichess and Chess.com games by username into IndexedDB and runs two-pass depth 12/16 analysis through a native Stockfish UCI process in a specialUse foreground service",
+      "Coach profile: openings, weaknesses and accuracy on the Lichess curve, move verdicts, a daily plan, real-board exercises and opening practice over the full 3,865-line Lichess opening book",
+      "3D chess pieces in a Blender-authored GLB whose expressions react to your own record, plus an evaluation bar, board coordinates and review arrows",
+      "Stockfish 19 lite packaged as a 1.7 MB WASM module; worker based engine so the interface never blocks while the bot calculates",
+      "Opening explorer, legal-move quiz mode, two-player hot seat and optional Lichess online mode with ratings sync, Rapid vs random opponents and real clocks; token stored encrypted on device",
       "Flappy Bird Customize bundles whole looks: classic day plus nine seasonal and themed sets",
       "Starling, the open-source Minecraft Java client, staged natively at packaging time from a hash-verified upstream release; no Mojang assets ship in the repo or APK; not affiliated with Mojang or Microsoft",
       "Virtual Pet 3D renders with three.js; chat is optional and uses a key you supply, stored on device",
-      "Cburnett chess pieces (CC BY-SA 3.0) redrawn as bold outline figures",
-      "Self-updating signed APKs on GitHub Releases with SHA-256 verification; ad-free; v1.40",
+      "Self-updating signed APKs on GitHub Releases with SHA-256 verification; Cburnett pieces (CC BY-SA 3.0) redrawn as bold outline figures; ad-free; v1.41",
     ],
     impact:
-      "Four games in one ad-free APK, with a genuine chess engine, optional online chess and a native Minecraft client rather than scripted demos.",
+      "Four games in one ad-free APK, with genuine Stockfish play and analysis, optional online " +
+      "chess, a personal training coach and a native Minecraft client rather than scripted demos.",
   },
   {
     id: "p6",
@@ -387,7 +439,8 @@ export const projects: Project[] = [
       "Update flow that refuses a signature mismatch instead of breaking the install",
       "Self-updates itself, and Alexyomi ships inside its catalogue from v0.2.9",
       "Resilient Android 15 foreground downloads: keep-awake, checkpointed resume over HTTP Range, fallback in-process",
-      "Eight entries in the catalogue; 14 releases shipped, stable RSA-4096 key throughout; v0.3.0",
+      "Catalogue and icons refreshed through v0.3.3: Recorder by Alex renamed to Record and pinned at v1.0.2, Edit by Alex renamed, 7 bundled icons refreshed and a chrome-gold Portfolio icon added",
+      "Eight entries in the catalogue (7 APKs plus the Portfolio PWA), signed throughout with a stable RSA-4096 key",
     ],
     impact:
       "The whole GitHub-to-phone pipeline in one app: detection, download, verify, install, update — for every app in the catalogue and the manager itself.",

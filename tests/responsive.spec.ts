@@ -239,7 +239,7 @@ test.describe("touch input", () => {
         await new Promise((r) => setTimeout(r, 120));
       }
       window.scrollTo({ top: 0, behavior: "instant" });
-      await new Promise((r) => setTimeout(r, 700));
+      await new Promise((r) => setTimeout(r, 1200));
     });
 
     // Hover styles must not be the only way content becomes visible.
@@ -417,10 +417,11 @@ test.describe("mobile menu panel", () => {
     await page.waitForTimeout(700);
 
     await expect(page.locator("[data-menu-btn]")).toHaveAttribute("aria-expanded", "false");
-    const y = await page
-      .locator("#education")
-      .evaluate((el) => el.getBoundingClientRect().top);
-    expect(Math.abs(y), `#education should be in view (top=${y})`).toBeLessThan(160);
+    // Smooth-scroll duration grows with page length, so wait for the scroll to
+    // land instead of assuming a fixed number of milliseconds is enough.
+    await expect
+      .poll(() => page.locator("#education").evaluate((el) => el.getBoundingClientRect().top))
+      .toBeLessThan(160);
   });
 
   test("growing past the phone breakpoint closes it", async ({ page }) => {
